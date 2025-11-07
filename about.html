@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodCart • About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <header id="header"></header>
+  <main>
+    <section class="hero container fade">
+      <div>
+        <h1><span style="color:var(--accent)">Food</span><span style="color:black">Cart</span></h1>
+        <p>Our mission is to make great food accessible with delightful design.</p>
+      </div>
+      <div class="hero__img"><img src="C:\Users\Lenovo\OneDrive\Documents\phpppt(project)\assets\img\homepic3.jpg"
+          alt="About"></div>
+    </section>
+    <section class="container fade">
+      <h2 class="section__title">Mission & Vision</h2>
+      <div class="grid">
+        <div class="card card--feature fade">
+          <div class="card__body" style="display:flex;gap:16px;align-items:center;">
+            <div
+              style="color:var(--accent);background:var(--soft);width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;">
+              🏁</div>
+            <div>
+              <div class="card__title">Mission</div>
+              <div class="card__desc">Deliver quality meals with an exceptional user experience.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card--feature fade">
+          <div class="card__body" style="display:flex;gap:16px;align-items:center;">
+            <div
+              style="color:var(--accent);background:var(--soft);width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;">
+              👁️</div>
+            <div>
+              <div class="card__title">Vision</div>
+              <div class="card__desc">Be the most loved food platform for modern users.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card--feature fade">
+          <div class="card__body" style="display:flex;gap:16px;align-items:center;">
+            <div
+              style="color:var(--accent);background:var(--soft);width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;">
+              ❤️</div>
+            <div>
+              <div class="card__title">Values</div>
+              <div class="card__desc">Freshness, speed, and care in everything we do.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container fade">
+      <h2 class="section__title">Team Members</h2>
+      <div class="team-grid">
+        <div class="card fade team-card" data-aos="fade-up" data-aos-delay="100"><img
+            src="C:\Users\Lenovo\OneDrive\Documents\phpppt(project)\assets\img\girl.jpg" alt="" />
+          <div class="card__body">
+            <div class="card__title">Kumari Suhani</div>
+            <div class="card__desc">Developer</div>
+          </div>
+        </div>
+        <div class="card fade team-card" data-aos="fade-up" data-aos-delay="200"><img
+            src="C:\Users\Lenovo\OneDrive\Documents\phpppt(project)\assets\img\boy.jpg" alt="" />
+          <div class="card__body">
+            <div class="card__title">Prince Khatri</div>
+            <div class="card__desc">Designer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container fade">
+      <div class="stats">
+        <div class="stats__grid">
+          <div class="stat fade">
+            <div class="stat__num countup" data-target="1000000">0</div>
+            <div class="stat__label">Happy Users</div>
+          </div>
+          <div class="stat fade">
+            <div class="stat__num countup" data-target="10000">0</div>
+            <div class="stat__label">Partner Kitchens</div>
+          </div>
+          <div class="stat fade">
+            <div class="stat__num countup" data-target="99.9" data-suffix="%">0</div>
+            <div class="stat__label">Uptime</div>
+          </div>
+          <div class="stat fade">
+            <div class="stat__num countup" data-target="500">0</div>
+            <div class="stat__label">Cities</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Enhanced scroll animations for all elements
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+
+            // Count-up animation for stats
+            if (entry.target.classList.contains('countup')) {
+              const target = parseFloat(entry.target.getAttribute('data-target')) || 0;
+              const suffix = entry.target.getAttribute('data-suffix') || '';
+              let current = 0;
+              const duration = 2000; // 2 seconds
+              const startTime = Date.now();
+
+              const animate = () => {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                current = target * progress;
+
+                if (target > 1000) {
+                  entry.target.textContent = Math.floor(current).toLocaleString() + suffix;
+                } else {
+                  entry.target.textContent = current.toFixed(1).replace(/\.0$/, '') + suffix;
+                }
+
+                if (progress < 1) {
+                  requestAnimationFrame(animate);
+                } else {
+                  observer.unobserve(entry.target);
+                }
+              };
+
+              animate();
+            } else {
+              observer.unobserve(entry.target);
+            }
+          }
+        });
+      }, observerOptions);
+
+      // Initialize all fade elements with scroll animation
+      // Initialize fade + countup elements with scroll animation
+      const elementsToObserve = document.querySelectorAll('.fade, .countup');
+      elementsToObserve.forEach((el, index) => {
+        if (el.classList.contains('fade')) {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(30px)';
+          el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          el.style.transitionDelay = `${index * 0.1}s`;
+        }
+        observer.observe(el);
+      });
+
+
+      // Force trigger stats animation on page load
+      setTimeout(() => {
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+          const statsCards = statsSection.querySelectorAll('.stat');
+          statsCards.forEach((card, index) => {
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, index * 200);
+          });
+        }
+      }, 500);
+    });
+  </script>
+</body>
+
+</html>

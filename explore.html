@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodCart • Explore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-oq6Z0iG3Lr2c8lRjQxY6F2rQbQm0m0sQdYVnZ2q4l3V3o6t2RkS9QkqkQf8H3Y0G0tXoV6rV7a3HcO2cO3K3Q=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <header id="header"></header>
+
+  <main class="container">
+    <section class="fade">
+      <h1 class="section__title">Explore Menu</h1>
+      <p class="section__subtitle">Add your favorites to the cart.</p>
+      
+      <!-- Search and Filter Bar -->
+      <div class="search-filter-section">
+        <div class="filter-group">
+          <label for="category-filter" class="filter-label">Category:</label>
+          <select id="category-filter" class="category-dropdown">
+            <option value="all">All Categories</option>
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Fast Food">Fast Food</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Cultural">Cultural Food</option>
+          </select>
+        </div>
+        
+        <div class="search-container">
+          <input type="text" id="search-input" placeholder="Search for your favorite food..." class="search-input">
+          <div class="search-icon">🔍</div>
+        </div>
+      </div>
+      <div class="grid" id="menu-grid">
+        <div class="card skeleton"><img alt="" />
+          <div class="card__body">
+            <div class="card__title">Loading</div>
+            <div class="card__desc">Loading</div>
+            <div class="card__price">Loading</div>
+          </div>
+        </div>
+        <div class="card skeleton"><img alt="" />
+          <div class="card__body">
+            <div class="card__title">Loading</div>
+            <div class="card__desc">Loading</div>
+            <div class="card__price">Loading</div>
+          </div>
+        </div>
+        <div class="card skeleton"><img alt="" />
+          <div class="card__body">
+            <div class="card__title">Loading</div>
+            <div class="card__desc">Loading</div>
+            <div class="card__price">Loading</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script>
+    // Comprehensive food menu data with 50 items across 6 categories - Updated with specific food images
+    const EMBEDDED_MENU = [
+      { id: 1, name: 'Paneer Butter Masala', price: 220, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Creamy tomato-based curry with soft paneer cubes.', category: 'Veg', type: 'veg' },
+      { id: 2, name: 'Veg Biryani', price: 180, image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop&q=80', description: 'Fragrant basmati rice cooked with mixed vegetables and spices.', category: 'Veg', type: 'veg' },
+      { id: 3, name: 'Masala Dosa', price: 120, image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&h=300&fit=crop&q=80', description: 'Crispy rice crepe stuffed with spiced potato filling.', category: 'Veg', type: 'veg' },
+      { id: 4, name: 'Idli Sambhar', price: 100, image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&h=300&fit=crop&q=80', description: 'Soft idlis served with tangy sambhar and chutneys.', category: 'Veg', type: 'veg' },
+      { id: 5, name: 'Palak Paneer', price: 210, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Paneer cubes cooked in creamy spinach gravy.', category: 'Veg', type: 'veg' },
+      { id: 6, name: 'Dal Tadka', price: 130, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Yellow lentils tempered with garlic, cumin and spices.', category: 'Veg', type: 'veg' },
+      { id: 7, name: 'Chole Bhature', price: 150, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Spiced chickpea curry served with fried bread.', category: 'Veg', type: 'veg' },
+      { id: 8, name: 'Pav Bhaji', price: 140, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Mashed veggies cooked in spicy gravy, served with buttered buns.', category: 'Veg', type: 'veg' },
+      { id: 9, name: 'Vada Pav', price: 60, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Spicy potato fritter in a bun — popular Mumbai street food.', category: 'Veg', type: 'veg' },
+      { id: 10, name: 'Samosa', price: 40, image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop&q=80', description: 'Crispy pastry filled with spicy potato mixture.', category: 'Veg', type: 'veg' },
+      { id: 11, name: 'Paneer Tikka', price: 200, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Grilled paneer cubes marinated with spices.', category: 'Veg', type: 'veg' },
+      { id: 12, name: 'Malai Kofta', price: 230, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Fried dumplings in creamy gravy.', category: 'Veg', type: 'veg' },
+      { id: 13, name: 'Shahi Paneer', price: 240, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Rich cashew-tomato cream gravy with paneer.', category: 'Veg', type: 'veg' },
+      { id: 14, name: 'Butter Naan', price: 50, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Soft Indian bread brushed with butter.', category: 'Veg', type: 'veg' },
+      { id: 15, name: 'Gulab Jamun', price: 90, image: 'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?w=400&h=300&fit=crop&q=80', description: 'Sweet fried dough balls soaked in syrup.', category: 'Desserts', type: 'desserts' },
+      { id: 16, name: 'Rasgulla', price: 80, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Soft spongy balls made of chhena soaked in syrup.', category: 'Desserts', type: 'desserts' },
+      { id: 17, name: 'Ice Cream', price: 120, image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop&q=80', description: 'Creamy frozen dessert, choice of flavors.', category: 'Desserts', type: 'desserts' },
+      { id: 18, name: 'Falooda', price: 100, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Sweet vermicelli dessert drink with rose syrup.', category: 'Desserts', type: 'desserts' },
+      { id: 19, name: 'Rabri', price: 110, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Rich condensed milk dessert with nuts.', category: 'Desserts', type: 'desserts' },
+      { id: 20, name: 'Lassi', price: 70, image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=400&h=300&fit=crop&q=80', description: 'Yogurt-based sweet or salty drink.', category: 'Desserts', type: 'desserts' },
+      { id: 21, name: 'Chicken Butter Masala', price: 280, image: 'https://images.unsplash.com/photo-1563379091339-03246963d4d0?w=400&h=300&fit=crop&q=80', description: 'Creamy tomato-based curry with chicken pieces.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 22, name: 'Mutton Rogan Josh', price: 350, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Kashmiri-style spicy mutton curry.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 23, name: 'Fish Curry', price: 260, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Tangy and spicy coastal fish curry.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 24, name: 'Tandoori Chicken', price: 280, image: 'https://images.unsplash.com/photo-1563379091339-03246963d4d0?w=400&h=300&fit=crop&q=80', description: 'Roasted chicken marinated in tandoor spices.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 25, name: 'Chicken Biryani', price: 320, image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop&q=80', description: 'Layered rice and chicken cooked with aromatic spices.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 26, name: 'Egg Curry', price: 180, image: 'https://images.unsplash.com/photo-1563379091339-03246963d4d0?w=400&h=300&fit=crop&q=80', description: 'Boiled eggs cooked in spiced onion-tomato gravy.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 27, name: 'Hyderabadi Mutton Biryani', price: 340, image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop&q=80', description: 'Royal Hyderabadi style layered biryani with mutton.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 28, name: 'Prawn Masala', price: 360, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Seafood delight cooked in spicy masala gravy.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 29, name: 'Chicken Kebab', price: 250, image: 'https://images.unsplash.com/photo-1563379091339-03246963d4d0?w=400&h=300&fit=crop&q=80', description: 'Marinated chicken pieces grilled to perfection.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 30, name: 'Butter Chicken', price: 300, image: 'https://images.unsplash.com/photo-1563379091339-03246963d4d0?w=400&h=300&fit=crop&q=80', description: 'Mild tomato-based gravy with buttery chicken pieces.', category: 'Non-Veg', type: 'nonveg' },
+      { id: 31, name: 'Pizza Margherita', price: 250, image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop&q=80', description: 'Classic pizza with tomato, basil, and cheese.', category: 'Fast Food', type: 'fastfood' },
+      { id: 32, name: 'Veg Burger', price: 180, image: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=300&fit=crop&q=80', description: 'Veggie patty with fresh veggies and sauces.', category: 'Fast Food', type: 'fastfood' },
+      { id: 33, name: 'Chicken Burger', price: 200, image: 'https://images.unsplash.com/photo-1563379091339-03246963d4d0?w=400&h=300&fit=crop&q=80', description: 'Grilled chicken patty burger with sauces.', category: 'Fast Food', type: 'fastfood' },
+      { id: 34, name: 'French Fries', price: 80, image: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&h=300&fit=crop&q=80', description: 'Crispy salted potato fries.', category: 'Fast Food', type: 'fastfood' },
+      { id: 35, name: 'Burger Fries Combo', price: 250, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Burger with a side of fries.', category: 'Fast Food', type: 'fastfood' },
+      { id: 36, name: 'Hot Dog', price: 150, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Sausage in a bun with sauces.', category: 'Fast Food', type: 'fastfood' },
+      { id: 37, name: 'Pizza Pepperoni', price: 300, image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop&q=80', description: 'Pizza with pepperoni slices and cheese.', category: 'Fast Food', type: 'fastfood' },
+      { id: 38, name: 'Veg Sandwich', price: 120, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop&q=80', description: 'Toasted sandwich with veggies and sauces.', category: 'Fast Food', type: 'fastfood' },
+      { id: 39, name: 'Fried Chicken', price: 220, image: 'https://images.unsplash.com/photo-1563379091339-03246963d4d0?w=400&h=300&fit=crop&q=80', description: 'Crispy golden fried chicken pieces.', category: 'Fast Food', type: 'fastfood' },
+      { id: 40, name: 'Cultural Thali', price: 300, image: 'https://images.unsplash.com/photo-1595777216528-85eaf36d9665?w=400&h=300&fit=crop&q=80', description: 'Assorted regional dishes served on one plate.', category: 'Cultural', type: 'cultural' },
+      { id: 41, name: 'Rajasthani Laal Maas', price: 360, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Spicy red mutton curry from Rajasthan.', category: 'Cultural', type: 'cultural' },
+      { id: 42, name: 'Goan Fish Curry', price: 320, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Tangy coconut-based fish curry from Goa.', category: 'Cultural', type: 'cultural' },
+      { id: 43, name: 'Punjabi Chole Kulche', price: 180, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Spiced chickpeas served with soft flatbread.', category: 'Cultural', type: 'cultural' },
+      { id: 44, name: 'Bengali Fish Fry', price: 260, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop&q=80', description: 'Marinated fried fish with Bengali spices.', category: 'Cultural', type: 'cultural' },
+      { id: 45, name: 'South Indian Thali', price: 280, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Rice, sambar, rasam, veggies, and sweets.', category: 'Cultural', type: 'cultural' },
+      { id: 46, name: 'Dhokla', price: 90, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Steamed savory cake from Gujarat.', category: 'Cultural', type: 'cultural' },
+      { id: 47, name: 'Hyderabadi Dum Biryani', price: 340, image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop&q=80', description: 'Slow cooked biryani with layered flavors.', category: 'Cultural', type: 'cultural' },
+      { id: 48, name: 'Kerala Sadya', price: 260, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Traditional Kerala feast on banana leaf.', category: 'Cultural', type: 'cultural' },
+      { id: 49, name: 'Sindhi Biryani', price: 300, image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop&q=80', description: 'Spicy biryani dish from Sindh region.', category: 'Cultural', type: 'cultural' },
+      { id: 50, name: 'Kolkata Kathi Roll', price: 200, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop&q=80', description: 'Flatbread wrap with filling, Kolkata style.', category: 'Fast Food', type: 'fastfood' }
+    ];
+    function formatINR(v) { try { return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(v); } catch { return `₹${Number(v).toFixed(2)}`; } }
+    function renderMenu(items) {
+      const grid = document.getElementById('menu-grid');
+      if (!grid) return;
+      if (!items || items.length === 0) {
+        grid.innerHTML = '<div class="empty">No items found matching your search.</div>';
+        return;
+      }
+      grid.innerHTML = items.map(it => `
+        <div class="card fade card--${it.type}" data-product data-id="${it.id}" data-name="${it.name}" data-price="${Number(it.price)}" data-image="${it.image}" data-type="${it.type}" data-category="${it.category}">
+          <img src="${it.image}" alt="${it.name}" onerror="this.src='https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop&q=80'">
+          <div class="card__body">
+            <div class="card__title">${it.name}</div>
+            <div class="card__desc">${it.description || ''}</div>
+            <div class="card__price">${formatINR(Number(it.price))}</div>
+            <div class="card__category">${it.category}</div>
+            <button class="btn add-btn" data-add-to-cart>Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function applyFilter(category) {
+      const cards = Array.from(document.querySelectorAll('#menu-grid .card'));
+      cards.forEach(c => {
+        const cardCategory = c.getAttribute('data-category');
+        if (category === 'all' || cardCategory === category) {
+          c.style.display = 'block';
+          c.classList.add('fade');
+        } else {
+          c.style.display = 'none';
+          c.classList.remove('fade');
+        }
+      });
+    }
+
+    function applySearch(searchTerm) {
+      const cards = Array.from(document.querySelectorAll('#menu-grid .card'));
+      const term = searchTerm.toLowerCase().trim();
+      
+      cards.forEach(c => {
+        const name = c.getAttribute('data-name').toLowerCase();
+        const description = c.querySelector('.card__desc')?.textContent.toLowerCase() || '';
+        
+        if (term === '' || name.includes(term) || description.includes(term)) {
+          c.style.display = 'block';
+          c.classList.add('fade');
+        } else {
+          c.style.display = 'none';
+          c.classList.remove('fade');
+        }
+      });
+    }
+
+    function wireFilters() {
+      // Category dropdown filter
+      const categoryFilter = document.getElementById('category-filter');
+      if (categoryFilter) {
+        categoryFilter.addEventListener('change', (e) => {
+          applyFilter(e.target.value);
+        });
+      }
+
+      // Search functionality
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          applySearch(e.target.value);
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render menu immediately
+      renderMenu(EMBEDDED_MENU);
+      wireFilters();
+    });
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

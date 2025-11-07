@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodCart • Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+</head>
+<body>
+  <header id="header"></header>
+  <main class="container">
+    <!-- Enhanced Profile Card -->
+    <section class="fade">
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <img src="C:\Users\Lenovo\OneDrive\Documents\phpppt(project)\assets\img\girl.jpg" alt="Kumari Suhani" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iNjAiIGZpbGw9IiNmMGYwZjAiLz4KPHN2ZyB4PSIzMCIgeT0iMzAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjOTk5Ij4KPHBhdGggZD0iTTEyIDEyYzIuMjEgMCA0LTEuNzkgNC00cy0xLjc5LTQtNC00LTQgMS43OS00IDQgMS43OSA0IDQgNHptMCAyYy0yLjY3IDAtOCAxLjM0LTggNHYyaDE2di0yYzAtMi42Ni01LjMzLTQtOC00eiIvPgo8L3N2Zz4KPC9zdmc+'">
+        </div>
+        <div class="profile-info">
+          <h1 class="profile-name">Kumari Suhani</h1>
+          <p class="profile-role">Premium User</p>
+          <span class="status-badge">Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Circular Stats Section -->
+    <section class="fade">
+      <div class="circular-stats">
+        <div class="circular-stat fade" data-color="red">
+          <div class="circular-progress">
+            <svg class="circular-svg" viewBox="0 0 100 100">
+              <circle class="circular-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="circular-fill" cx="50" cy="50" r="40" data-percentage="85"></circle>
+            </svg>
+            <div class="circular-content">
+              <div class="circular-number">12</div>
+            </div>
+          </div>
+          <div class="circular-info">
+            <div class="circular-label">Total Orders</div>
+            <div class="circular-desc">Orders placed this month</div>
+          </div>
+        </div>
+        <div class="circular-stat fade" data-color="orange">
+          <div class="circular-progress">
+            <svg class="circular-svg" viewBox="0 0 100 100">
+              <circle class="circular-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="circular-fill" cx="50" cy="50" r="40" data-percentage="70"></circle>
+            </svg>
+            <div class="circular-content">
+              <div class="circular-number">₹2,450</div>
+            </div>
+          </div>
+          <div class="circular-info">
+            <div class="circular-label">Total Spent</div>
+            <div class="circular-desc">Amount spent this month</div>
+          </div>
+        </div>
+        <div class="circular-stat fade" data-color="yellow">
+          <div class="circular-progress">
+            <svg class="circular-svg" viewBox="0 0 100 100">
+              <circle class="circular-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="circular-fill" cx="50" cy="50" r="40" data-percentage="96"></circle>
+            </svg>
+            <div class="circular-content">
+              <div class="circular-number">4.8★</div>
+            </div>
+          </div>
+          <div class="circular-info">
+            <div class="circular-label">Avg Rating</div>
+            <div class="circular-desc">Based on 12 reviews</div>
+          </div>
+        </div>
+        <div class="circular-stat fade" data-color="green">
+          <div class="circular-progress">
+            <svg class="circular-svg" viewBox="0 0 100 100">
+              <circle class="circular-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="circular-fill" cx="50" cy="50" r="40" data-percentage="60"></circle>
+            </svg>
+            <div class="circular-content">
+              <div class="circular-number">3</div>
+            </div>
+          </div>
+          <div class="circular-info">
+            <div class="circular-label">Favorites</div>
+            <div class="circular-desc">Items in wishlist</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Orders Table -->
+    <section class="fade">
+      <div class="card card--feature">
+        <div class="card__body">
+          <div class="card__title" style="display:flex;align-items:center;gap:10px;">
+            <span class="material-symbols-outlined" style="color:var(--accent);">receipt_long</span>
+            Recent Orders
+          </div>
+          <div class="orders-table-container">
+            <table class="orders-table" id="orders-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Item</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <!-- Orders will be populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade">
+      <div class="card card--feature">
+        <div class="card__body">
+          <div class="card__title" style="display:flex;align-items:center;gap:10px;">
+            <span class="material-symbols-outlined" style="color:var(--accent);">settings</span>
+            Settings
+          </div>
+          <div style="display:grid;gap:16px;margin-top:16px;">
+            <label style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:12px;cursor:pointer;">
+              <span>Dark Mode</span>
+              <input id="dark-toggle" type="checkbox" style="transform:scale(1.2);">
+            </label>
+            <label style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:12px;cursor:pointer;">
+              <span>Email Notifications</span>
+              <input type="checkbox" checked style="transform:scale(1.2);">
+            </label>
+            <label style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:12px;cursor:pointer;">
+              <span>SMS Updates</span>
+              <input type="checkbox" style="transform:scale(1.2);">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Sample data for orders
+    const sampleOrders = [
+      { id: 'FC001', item: 'Paneer Butter Masala', date: '2024-01-15', status: 'Delivered' },
+      { id: 'FC002', item: 'Chicken Biryani', date: '2024-01-14', status: 'Delivered' },
+      { id: 'FC003', item: 'Margherita Pizza', date: '2024-01-13', status: 'Pending' },
+      { id: 'FC004', item: 'Veg Burger', date: '2024-01-12', status: 'Delivered' },
+      { id: 'FC005', item: 'Chocolate Cake', date: '2024-01-11', status: 'Cancelled' }
+    ];
+
+    function initializeCircularProgress() {
+      const circularStats = document.querySelectorAll('.circular-stat');
+      
+      circularStats.forEach(stat => {
+        const fill = stat.querySelector('.circular-fill');
+        const percentage = fill.getAttribute('data-percentage');
+        const circumference = 2 * Math.PI * 40; // radius = 40
+        const offset = circumference - (percentage / 100) * circumference;
+        
+        fill.style.strokeDasharray = circumference;
+        fill.style.strokeDashoffset = circumference;
+        
+        // Animate the progress
+        setTimeout(() => {
+          fill.style.transition = 'stroke-dashoffset 1.5s ease-in-out';
+          fill.style.strokeDashoffset = offset;
+        }, 500);
+      });
+    }
+
+    function populateOrdersTable() {
+      const tbody = document.getElementById('orders-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = sampleOrders.map(order => `
+        <tr>
+          <td class="order-id">${order.id}</td>
+          <td class="order-item">${order.item}</td>
+          <td class="order-date">${new Date(order.date).toLocaleDateString()}</td>
+          <td class="order-status">
+            <span class="status-label status-${order.status.toLowerCase()}">${order.status}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function getStatusClass(status) {
+      switch(status.toLowerCase()) {
+        case 'delivered': return 'status-delivered';
+        case 'pending': return 'status-pending';
+        case 'cancelled': return 'status-cancelled';
+        default: return 'status-pending';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize circular progress
+      initializeCircularProgress();
+      
+      // Populate orders table
+      populateOrdersTable();
+
+      // Dark mode toggle
+      const toggle = document.getElementById('dark-toggle');
+      const prefersDark = localStorage.getItem('theme') === 'dark';
+      if (prefersDark) document.documentElement.classList.add('dark');
+      toggle.checked = prefersDark;
+      toggle.addEventListener('change', () => {
+        document.documentElement.classList.toggle('dark', toggle.checked);
+        localStorage.setItem('theme', toggle.checked ? 'dark' : 'light');
+      });
+    });
+  </script>
+</body>
+</html>
+
+

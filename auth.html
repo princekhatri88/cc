@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodCart • Auth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-oq6Z0iG3Lr2c8lRjQxY6F2rQbQm0m0sQdYVnZ2q4l3V3o6t2RkS9QkqkQf8H3Y0G0tXoV6rV7a3HcO2cO3K3Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <header id="header"></header>
+
+  <main class="container">
+    <section class="fade" style="max-width:520px;margin:30px auto;perspective:1000px;">
+      <div id="flip-card" style="position:relative;transform-style:preserve-3d;transition:transform .6s ease;">
+        <div class="auth" style="backface-visibility:hidden;">
+          <h1 class="section__title">Welcome back</h1>
+          <p class="section__subtitle">Log in to continue</p>
+          <form id="login-form">
+            <div class="field">
+              <label>Email</label>
+              <input type="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <input type="password" placeholder="••••••">
+            </div>
+            <div class="form__actions">
+              <button class="btn" type="submit">Login</button>
+              <button class="btn btn--ghost" type="button" id="to-signup">Create account</button>
+            </div>
+          </form>
+        </div>
+        <div class="auth" style="position:absolute;top:0;left:0;width:100%;backface-visibility:hidden;transform:rotateY(180deg);">
+          <h1 class="section__title">Create account</h1>
+          <p class="section__subtitle">Join FoodCart</p>
+          <form id="signup-form">
+            <div class="field">
+              <label>Name</label>
+              <input name="name" type="text" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <input name="password" type="password" placeholder="At least 6 characters">
+            </div>
+            <div class="field">
+              <label>Confirm Password</label>
+              <input name="confirm" type="password" placeholder="Repeat password">
+            </div>
+            <div class="form__actions">
+              <button class="btn" type="submit">Create account</button>
+              <button class="btn btn--ghost" type="button" id="to-login">Login</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="assets/js/forms.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('flip-card');
+      const toSignup = document.getElementById('to-signup');
+      const toLogin = document.getElementById('to-login');
+      function flip(to) {
+        card.style.transform = to === 'signup' ? 'rotateY(180deg)' : 'rotateY(0deg)';
+      }
+      if (toSignup) toSignup.addEventListener('click', () => flip('signup'));
+      if (toLogin) toLogin.addEventListener('click', () => flip('login'));
+    });
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodCart • Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+</head>
+<body>
+  <header id="header"></header>
+  <main class="container">
+    <section class="fade">
+      <h1 class="section__title">Contact Us</h1>
+      <div class="contact-grid fade">
+        <form id="contact-form" class="feedback wide-form fade">
+          <div class="field"><label>Name</label><input type="text" required></div>
+          <div class="field"><label>Email</label><input type="email" required></div>
+          <div class="field"><label>Phone</label><input type="tel" required></div>
+          <div class="field"><label>Message</label><textarea required></textarea></div>
+          <div class="form__actions"><button class="btn" type="submit">Send</button></div>
+        </form>
+        <div>
+          <div class="card card--feature"><div class="card__body">
+            <div class="card__title">Support</div>
+            <div class="support-list">
+              <div class="support-item"><span class="material-symbols-outlined">mail</span><span>support@foodcart.example</span></div>
+              <div class="support-item"><span class="material-symbols-outlined">call</span><span>+91 98765 43210</span></div>
+            </div>
+          </div></div>
+          <div class="spacer"></div>
+          <h3>FAQ</h3>
+          <div id="faq" class="faq">
+            <div class="card"><div class="card__body"><details><summary>How do I track my order?</summary><div class="card__desc">You will receive updates via email and on your dashboard.</div></details></div></div><br>
+            <div class="card"><div class="card__body"><details><summary>What are your delivery hours?</summary><div class="card__desc">We deliver 9AM - 11PM every day.</div></details></div></div><br>
+            <div class="card"><div class="card__body"><details><summary>How can I contact support?</summary><div class="card__desc">Use the form or email us directly.</div></details></div></div><br>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (window.toast) window.toast('Message sent! We will get back to you.', 'success');
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
+

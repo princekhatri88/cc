@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodCart • Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-oq6Z0iG3Lr2c8lRjQxY6F2rQbQm0m0sQdYVnZ2q4l3V3o6t2RkS9QkqkQf8H3Y0G0tXoV6rV7a3HcO2cO3K3Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="cart-page">
+  <header id="header"></header>
+
+  <main class="container">
+    <section class="fade">
+      <h1 class="section__title">Your Cart</h1>
+      <div class="cart">
+        <div>
+          <div id="cart-items"></div>
+        </div>
+        <aside class="summary">
+          <div class="summary__row"><span>Subtotal</span><span id="cart-total">$0.00</span></div>
+          <div class="summary__row"><span>Delivery</span><span>Free</span></div>
+          <div class="summary__row summary__total"><span>Total</span><span id="cart-total-dup">$0.00</span></div>
+          <div class="spacer"></div>
+          <div class="spacer"></div>
+          <div class="auth" id="delivery-form-card" style="margin:0;">
+            <h3 style="margin-top:0;">Delivery Details</h3>
+            <form id="delivery-form">
+              <div class="field"><label>Name</label><input name="name" type="text" required></div>
+              <div class="field"><label>Phone</label><input name="phone" type="tel" required></div>
+              <div class="field"><label>Email</label><input name="email" type="email" required></div>
+              <div class="field"><label>Address</label><textarea name="address" required></textarea></div>
+              <div class="form__actions"><button class="btn" type="submit" style="width:100%">Place Order</button></div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="assets/js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('delivery-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          localStorage.setItem('orderDetails', JSON.stringify(Object.fromEntries(new FormData(form).entries())));
+          window.location.href = 'payment.html';
+        });
+      }
+    });
+  </script>
+  <script>
+    // keep duplicated total in sync
+    const obs = new MutationObserver(() => {
+      const t = document.getElementById('cart-total');
+      const td = document.getElementById('cart-total-dup');
+      if (t && td) td.textContent = t.textContent;
+    });
+    window.addEventListener('DOMContentLoaded', () => {
+      const t = document.getElementById('cart-total');
+      if (t) obs.observe(t, { childList: true });
+    });
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
